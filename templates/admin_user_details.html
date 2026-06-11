@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Details - Admin</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    body { font-family: Arial, sans-serif; background: #111; color: #eee; }
+    .container { width: 90%; margin: 20px auto; }
+    h1, h2 { text-align: center; margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #555; padding: 10px; text-align: center; }
+    th { background: #222; }
+    tr:nth-child(even) { background: #333; }
+    a { color: #ff3b3f; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .back { margin-top: 20px; display: block; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>User Details</h1>
+
+    <h2>{{ user['username'] }} ({{ user['vehicle_no'] }})</h2>
+    <p><strong>Email:</strong> {{ user['email'] }}</p>
+    <p><strong>Phone:</strong> {{ user['phone'] }}</p>
+    <p><strong>Role:</strong> {{ user['role'] }}</p>
+    <p><strong>Created At:</strong> {{ user['created_at'] }}</p>
+
+    <h2>Incident History</h2>
+    {% if incidents %}
+    <table>
+      <tr>
+        <th>ID</th>
+        <th>Type</th>
+        <th>Timestamp</th>
+      </tr>
+      {% for incident in incidents %}
+      <tr>
+        <td>{{ incident['id'] }}</td>
+        <td>{{ incident['type'] }}</td>
+        <td>{{ incident['timestamp'] }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}
+    <p style="text-align:center;">No incidents recorded for this user.</p>
+    {% endif %}
+
+    <a href="{{ url_for('admin_users') }}" class="back">⬅ Back to All Users</a>
+  </div>
+</body>
+</html>

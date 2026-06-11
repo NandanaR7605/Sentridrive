@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Login - Sentridrive</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="center">
+    <div class="glass-card tall">
+      <div class="panel left">
+        <div class="brand">SENTRIDRIVE</div>
+        <h2>Admin Login</h2>
+        <form class="form" action="{{ url_for('admin_login') }}" method="POST">
+          <div class="input-row">
+            <input type="text" name="username" placeholder="Admin Username" required>
+          </div>
+          <div class="input-row">
+            <input type="password" name="password" placeholder="Password" required>
+          </div>
+          <button type="submit" class="btn primary">Login</button>
+        </form>
+        <div class="swap"><a href="{{ url_for('index') }}">Back to Home</a></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,171 @@
+/* Page background */
+:root {
+  --glass-bg: rgba(255,255,255,0.1);
+  --glass-dark: rgba(0,0,0,0.30);
+  --brand: #ff3b3f;
+  --text: #ffffff;
+  --muted: #e6e6e6;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--text);
+  overflow-y: auto;   /* allow vertical scroll everywhere */
+}
+
+/* Background image */
+.bg {
+  position: fixed;
+  inset: 0;
+  background: url("background.png") center/cover no-repeat;
+  filter: none;
+  z-index: -2;
+}
+
+/* Frosted overlay */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(transparent, rgba(0,0,0,0.35));
+  z-index: -1;
+}
+
+/* Navbar */
+.glass-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  background: rgba(0,0,0,0.25);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+  z-index: 5;
+}
+.glass-nav .logo { font-weight: 800; letter-spacing: 0.5px; }
+.glass-nav nav a {
+  color: var(--text);
+  text-decoration: none;
+  margin-left: 16px;
+  opacity: 0.9;
+}
+.glass-nav nav a:hover { color: var(--brand); }
+
+/* Center wrapper */
+.center {
+  min-height: 100vh;          /* allow it to expand */
+  display: grid;
+  place-items: center;
+  padding-top: 100px;         /* leave space for navbar */
+  padding-bottom: 40px;
+}
+
+/* Glass card */
+.glass-card {
+  width: 1200px;
+  background: var(--glass-dark);
+  backdrop-filter: blur(0.7px);
+  border-radius: 22px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 20px 60px rgba(0,0,0,3);
+  overflow: visible;          /* FIX: don’t clip content */
+  padding: 40px;              /* add breathing space */
+}
+
+/* Taller version */
+.glass-card.tall {
+  width: 920px;
+}
+
+/* Panels */
+.panel {
+  flex: 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+.panel.right { background: var(--glass-dark); }
+.panel.wide { width: 100%; background: var(--glass-dark); border-left: 1px solid rgba(255,255,255,0.7); }
+
+/* Branding */
+.brand { font-size: 35px; font-weight: 800; margin-bottom: 16px; }
+.panel.left h3 { font-size: 30px; margin-bottom: 8px; opacity: 0.95; }
+.panel.left p { opacity: 0.9; line-height: 1.6; margin-bottom: 25px; }
+.social i { font-size: 25px; margin-right: 12px; opacity: 0.9; cursor: pointer; transition: 0.25s; }
+.social i:hover { color: var(--brand); opacity: 1; }
+
+/* Form */
+.form { width: 100%; max-width: 800px; }
+.form h2 { font-size: 28px; margin-bottom: 28px; }
+.input-row { position: relative; margin-bottom: 18px; }
+.input-row input {
+  width: 100%;
+  padding: 12px 44px 12px 12px;
+  background: transparent;
+  outline: none;
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 20px;
+}
+.input-row i {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.85;
+}
+
+/* Grid */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+/* Options */
+.options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 18px;
+  margin: 6px 0 14px;
+  opacity: 0.95;
+}
+.options a { color: var(--brand); text-decoration: none; }
+.options a:hover { text-decoration: underline; }
+
+/* Buttons */
+.btn {
+  width: 100%;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+}
+.btn.primary {
+  background: var(--brand);
+  color: white;
+  transition: filter 0.2s ease, transform 0.05s ease;
+}
+.btn.primary:hover { filter: brightness(1.05); }
+.btn.primary:active { transform: translateY(1px); }
+
+/* Switch text */
+.swap { text-align: center; margin-top: 14px; font-size: 14px; }
+.swap a { color: var(--brand); text-decoration: none; }
+.swap a:hover { text-decoration: underline; }
+
+/* Responsive */
+@media (max-width: 980px) {
+  .glass-card, .glass-card.tall { width: 92vw; }
+}
+@media (max-width: 780px) {
+  .glass-card { flex-direction: column; height: auto; }
+  .panel.right, .panel.left, .panel.wide { width: 100%; }
+  .grid-2 { grid-template-columns: 1fr; }
+}

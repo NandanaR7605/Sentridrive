@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sentridrive — Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="bg"></div>
+
+  <header class="glass-nav">
+    <div class="logo">Sentridrive</div>
+    <nav>
+      <a href="{{ url_for('dashboard') }}">Home</a>
+      <!-- ✅ Fixed logout so it works like admin -->
+      <a href="{{ url_for('logout') }}" class="btn" style="color:white;">Logout</a>
+    </nav>
+  </header>
+
+  <main class="center">
+    <div class="glass-card tall">
+      <div class="panel wide">
+        <h2>Welcome to Sentridrive</h2>
+        <p><strong>Login successful.</strong></p>
+
+        <h3>Your Details:</h3>
+        <ul>
+          <li><b>Name:</b> {{ user['username'] }}</li>
+          <li><b>Email:</b> {{ user['email'] }}</li>
+          <li><b>Phone:</b> {{ user['phone'] }}</li>
+          <li><b>Vehicle No:</b> {{ user['vehicle_no'] }}</li>
+        </ul>
+
+        <!-- Start Monitoring Button -->
+        <form action="{{ url_for('start_monitoring') }}" method="post" style="margin-top:20px;">
+          <button type="submit" class="btn primary" style="width:200px;">
+            🚗 Start Monitoring
+          </button>
+        </form>
+
+        <h3 style="margin-top:30px;">Incident History</h3>
+        {% if incidents %}
+        <table style="width:100%; border-collapse: collapse; margin-top:10px;">
+          <tr style="background:#222; color:white;">
+            <th>ID</th>
+            <th>Type</th>
+            <th>Timestamp</th>
+          </tr>
+          {% for inc in incidents %}
+          <tr style="text-align:center; background:#333; color:#eee;">
+            <td>{{ inc['id'] }}</td>
+            <td>{{ inc['type'] }}</td>
+            <td>{{ inc['timestamp'] }}</td>
+          </tr>
+          {% endfor %}
+        </table>
+        {% else %}
+        <p>No incidents recorded yet.</p>
+        {% endif %}
+      </div>
+    </div>
+  </main>
+</body>
+</html>

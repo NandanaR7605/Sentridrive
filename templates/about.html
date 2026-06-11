@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About - Sentridrive</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('logout') }}">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main style="padding: 30px;">
+        <h2>About Sentridrive</h2>
+        <p>
+            Sentridrive is an intelligent driver monitoring system designed to 
+            improve road safety. It detects drowsiness, distractions, and unsafe 
+            behaviors, while logging incidents for further review.
+        </p>
+        <p>
+            Users can register their details, log in, and track their driving 
+            incidents. Admins can manage users and monitor safety reports.
+        </p>
+    </main>
+</body>
+</html>

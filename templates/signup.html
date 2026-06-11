@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sentridrive — Sign Up</title>
+
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/>
+</head>
+<body>
+  <div class="bg"></div>
+
+  <header class="glass-nav">
+    <div class="logo">Sentridrive</div>
+    <nav>
+      <a href="{{ url_for('index') }}">Login</a>
+      <a href="#">About</a>
+    </nav>
+  </header>
+
+  <main class="center">
+    <div class="glass-card tall">
+      <div class="panel wide">
+        <h2>Create Driver Account</h2>
+        <form id="signupForm" class="form">
+          <div class="input-row">
+            <input type="text" id="name" placeholder="Full Name" required />
+            <i class='bx bx-user'></i>
+          </div>
+
+          <div class="input-row">
+            <input type="email" id="signupEmail" placeholder="Email" required />
+            <i class='bx bx-envelope'></i>
+          </div>
+
+          <div class="input-row">
+            <input type="tel" id="phone" placeholder="Phone" required />
+            <i class='bx bx-phone'></i>
+          </div>
+
+          <div class="input-row">
+            <input type="text" id="vehicleNumber" placeholder="Vehicle Number (Mandatory)" required />
+            <i class='bx bx-car'></i>
+          </div>
+
+          <div class="input-row">
+            <input type="password" id="signupPassword" placeholder="Password" required />
+            <i class='bx bx-lock-alt'></i>
+          </div>
+
+          <div class="input-row">
+            <input type="password" id="confirmPassword" placeholder="Confirm Password" required />
+            <i class='bx bx-lock'></i>
+          </div>
+
+          <button type="submit" class="btn primary">Create Account</button>
+
+          <p class="swap">
+            Already have an account?
+            <a href="{{ url_for('index') }}">Sign In</a>
+          </p>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

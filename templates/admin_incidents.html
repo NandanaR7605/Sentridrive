@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Incidents - Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body { font-family: Arial, sans-serif; background: #111; color: #eee; }
+        table { width: 95%; margin: 20px auto; border-collapse: collapse; }
+        th, td { border: 1px solid #555; padding: 10px; text-align: center; }
+        th { background: #222; }
+        tr:nth-child(even) { background: #333; }
+        h1 { text-align: center; margin-top: 20px; }
+        a { display: block; text-align: center; margin: 20px; color: #ff3b3f; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <h1>Driver Incidents</h1>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>User ID</th>
+            <th>Type</th>
+            <th>Timestamp</th>
+        </tr>
+        {% for inc in incidents %}
+        <tr>
+            <td>{{ inc['id'] }}</td>
+            <td>{{ inc['user_id'] }}</td>
+            <td>{{ inc['incident_type'] }}</td>
+            <td>{{ inc['created_at'] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="/admin">⬅ Back to Dashboard</a>
+</body>
+</html>
